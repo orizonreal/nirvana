@@ -40,12 +40,13 @@ async function pdfAsset(key, url) {
 
 const localPdfs = await Promise.all(Object.entries(pdfs).map(async ([key,url]) => [key, await pdfAsset(key,url)]));
 let [html, script, style] = await Promise.all(["index.html", "script.js", "styles.css"].map((file) => readFile(file, "utf8")));
-html = html.replaceAll("__SITE_URL__",site).replaceAll("__OG_IMAGE__",site + images["hero-desktop"]);
+const phone = script.match(/\bphone: "(\d+)"/)?.[1];
+if (!phone) throw new Error("CONFIG.phone is required.");
+html = html.replaceAll("__SITE_URL__",site).replaceAll("__OG_IMAGE__",site + images["hero-desktop"]).replaceAll("__PHONE_TEL__","+" + phone);
 if (!publish && process.env.VERCEL) html = html.replace("<head>", '<head><meta name="robots" content="noindex">');
 
-for (const [key, local] of localPdfs) {
-  if (local) script = script.replaceAll(pdfs[key],local);
-}
+const documents = Object.fromEntries(localPdfs.filter(([,local]) => local));
+script = script.replace("/* local-documents */ {}", JSON.stringify(documents));
 
 const assets = new Set([...Object.values(images), ...icons, ...localPdfs.map(([,local]) => local).filter(Boolean)]);
 await mkdir(output,{ recursive:true });
