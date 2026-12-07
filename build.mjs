@@ -69,8 +69,6 @@ if (pull) {
   const club = developerImages.filter(({ url, label }) => /jacuzzi|banquet|pool|community.hall|clubhouse|barbecue|reception/i.test(url + " " + label));
   const heroOptions = [...projectImagesMatching(/\/banner\//i), ...developerGallery];
   fallback = {
-    hero: heroOptions.map(({url}) => url),
-    "hero-mobile": heroOptions.map(({url}) => url),
     overview: [...projectImagesMatching(/\/about\//i), ...heroOptions].map(({url}) => url),
   };
   for (let n = 1; n <= 10; n++) {
@@ -88,19 +86,13 @@ async function existing(file) {
 async function imageAsset(key, url) {
   const outputFile = "assets/images/" + key + ".webp";
   if (await existing(outputFile)) return "/" + outputFile;
-  if (!pull) return null;
+  if (!pull || !url) return null;
   const source = [url];
   for (const candidate of new Set([...source, ...(fallback[key] || [])])) {
     try {
       const original = await bytes(candidate, "image");
-      let photo = sharp(original, { limitInputPixels: 80_000_000 }).rotate();
-      if (candidate === images.hero && key === "hero") {
-        photo = photo.extract({ left: 8, top: 62, width: 1046, height: 833 });
-      }
-      if (candidate === images["hero-mobile"] && key === "hero-mobile") {
-        photo = photo.extract({ left: 4, top: 50, width: 492, height: 364 });
-      }
-      const width = key === "hero-mobile" ? 1050 : key === "hero" ? 2000 : key.startsWith("floor") ? 1050 : 1200;
+      const photo = sharp(original, { limitInputPixels: 80_000_000 }).rotate();
+      const width = key.startsWith("floor") ? 1050 : 1200;
       const result = await photo.resize({ width, withoutEnlargement:true }).webp({ quality: key.startsWith("floor") ? 88 : 80 }).toBuffer();
       const extension = path.extname(new URL(candidate).pathname).toLowerCase();
       await Promise.all([writeFile("assets/images/originals/" + key + extension, original), writeFile(outputFile, result)]);
@@ -140,16 +132,17 @@ const [localImages, localPdfs] = await Promise.all([resolveAssets(Object.entries
 let [html, script, style] = await Promise.all(["index.html", "script.js", "styles.css"].map((f) => readFile(f, "utf8")));
 const missing = [...Object.entries(localImages), ...Object.entries(localPdfs)].filter(([, value]) => !value).map(([key]) => key);
 if (pull) console.log("Assets still remote or missing:", missing.join(", ") || "none");
-if (publish && !localImages.hero) throw new Error("A verified local hero image is required for production.");
+if (!localImages["hero-desktop"] || !localImages["hero-mobile"]) {
+  throw new Error("Both local hero images are required.");
+}
 
-const og = localImages.hero ? site + localImages.hero : images.hero;
+const og = site + localImages["hero-desktop"];
 html = html.replaceAll("__SITE_URL__", site).replaceAll("__OG_IMAGE__", og);
 if (localImages.logo) html = html.replace('rel="icon" href="' + images.logo + '"','rel="icon" href="' + localImages.logo + '"');
 if (!publish && process.env.VERCEL) html = html.replace("<head>", '<head><meta name="robots" content="noindex">');
 
 html = html.replace(/<(?:img|source) data-asset="([^"]+)"[^>]*>/g, (tag, key) => {
   if (localImages[key]) return tag.replace(/(src|srcset)="[^"]*"/, '$1="' + localImages[key] + '"');
-  if (key === "hero-mobile" && localImages.hero) return "";
   return tag;
 });
 for (const [key, local] of Object.entries(localPdfs)) {

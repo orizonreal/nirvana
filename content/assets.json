@@ -1,7 +1,7 @@
 {
   "images": {
     "logo": "https://srijannirvana.com/assets/images/logo/logo.png",
-    "hero": "https://srijannirvana.com/assets/images/banner/WEB.jpg",
+    "hero-desktop": null,
     "overview": "https://srijannirvana.com/assets/images/about/about1.jpg",
     "club1": "https://srijannirvana.com/assets/images/gallery/elevation/club1.jpg",
     "club2": "https://srijannirvana.com/assets/images/gallery/elevation/club2.jpg",
@@ -32,7 +32,7 @@
     "construction4": "https://www.srijanrealty.com/wp-content/uploads/2026/11/CL-42-Bungalow-19-to-21-Phase-IV.jpeg",
     "video": "https://i.ytimg.com/vi/Hd9faQSJW-o/hqdefault.jpg",
     "developer-logo": "https://srijannirvana.com/assets/images/logo/srijan-logo.png",
-    "hero-mobile": "https://srijannirvana.com/assets/images/banner/Mob.jpg",
+    "hero-mobile": null,
     "site-plan": "https://srijannirvana.com/assets/images/map/map.jpg",
     "location-map": "https://www.srijanrealty.com/wp-content/uploads/2022/09/NIRVANA-Location-Map.jpg",
     "about2": "https://srijannirvana.com/assets/images/about/about2.jpg",

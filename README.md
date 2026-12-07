@@ -5,7 +5,7 @@ Single-page HTML, CSS and vanilla JavaScript landing page. The Vercel build prod
 ## Run and deploy
 
 - Install Node.js 22 or later and Python 3 for the local preview server.
-- Run `npm install`, then `npm run build` to download official media and produce the site. The downloader keeps original images in `assets/images/originals`, writes WebP versions no wider than 2,000 px, and keeps PDFs in `assets/pdf`.
+- Run `npm install`, then `npm run build` to download official media and produce the site. The downloader keeps original images in `assets/images/originals`, writes WebP versions, and keeps PDFs in `assets/pdf`.
 - Run `npm run preview` and open `http://localhost:4173`. The preview uses downloaded files if present and official remote URLs otherwise.
 - Vercel uses the build and output settings in `vercel.json`. It builds against the same approved sources. Set `SITE_URL` to the final origin when attaching a custom domain. For deployments to a project’s default Vercel domain, the build uses Vercel’s production origin automatically.
 - `CONFIG.phone` in `script.js` controls phone links and all WhatsApp requests. Enquiry forms open a prefilled WhatsApp conversation. Document enquiries reveal the requested official PDF after validation. Cost sheets are requested from sales.
@@ -28,12 +28,12 @@ Single-page HTML, CSS and vanilla JavaScript landing page. The Vercel build prod
 | Payment schedule | Newer sheet uses start-of-work milestones, while the older primary-host sheet uses completion milestones. Confirm applicable schedule and extra charges, and clarify why the newer PDF includes Phase IV while the developer’s download label names only phases II–III. |
 | Partner and contact | Confirm operator name, channel-partner registration and click-to-call routing. WhatsApp uses the destination published on the developer’s Nirvana page. |
 | Developer stats | Corporate counter values were unavailable in readable HTML. The project site’s published developer statistics are used. |
-| Media | The official desktop and mobile banners and the Nirvana logo are bundled as local WebP images with their originals. The banner photos were cropped to remove embedded promotional text. Remaining gallery images, plans and PDFs use the official URLs until a connected build mirrors them. The build reports missing assets. Connectivity includes the official location map and project map embed. |
+| Media | The hero uses the 2,435 × 1,035 exterior render embedded on page 36 of the official brochure. The source JPEG is in `assets/images/originals`. The desktop WebP is 2,400 × 1,020 and the mobile WebP is an 828 × 1,035 bungalow-centred crop at native resolution. TODO · Request a taller original render from the client for a native 1,080 × 1,350 crop. The brochure, specification, master plan and floor plan are bundled in `assets/pdf`. The build reports any remaining assets that use official remote URLs. |
 | Design references | Applied the supplied Disha colours, fonts and styling details. The exact Spacia .in URL was inaccessible during research, so the page follows the explicit 18-section order in the brief. |
 | Secondary sources | No secondary listing figures were used. |
 
 ## QA
 
 - Validate JavaScript with `node --check build.mjs` and `node --check script.js`.
-- Local static build and structured-data checks run in the workspace. The browser could not reach the local preview from this session, and Vercel denied project creation. Responsive interaction checks at 360, 768 and 1440 px and the Lighthouse mobile score remain pending.
+- The hero was tested in Chrome at viewport widths of 1,440, 1,024, 768 and 375 px. Checks covered responsive image selection, card fit, horizontal overflow, the site-visit link and the WhatsApp handoff without sending a message. A deployed Lighthouse run remains pending.
 
