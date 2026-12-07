@@ -1,0 +1,16 @@
+{
+  "name": "srijan-nirvana",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs --download",
+    "preview": "node build.mjs && python -m http.server 4173 --bind 127.0.0.1 --directory public"
+  },
+  "dependencies": {
+    "cheerio": "1.1.2",
+    "sharp": "0.34.5"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
