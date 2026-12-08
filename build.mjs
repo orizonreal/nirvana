@@ -43,7 +43,7 @@ let [html, script, style] = await Promise.all(["index.html", "script.js", "style
 const phone = script.match(/\bphone: "(\d+)"/)?.[1];
 if (!phone) throw new Error("CONFIG.phone is required.");
 html = html.replaceAll("__SITE_URL__",site).replaceAll("__OG_IMAGE__",site + images["hero-desktop"]).replaceAll("__PHONE_TEL__","+" + phone).replaceAll("__PHONE__",phone);
-if (!publish && process.env.VERCEL) html = html.replace("<head>", '<head><meta name="robots" content="noindex">');
+if (!publish && process.env.VERCEL) html = html.replace("</head>", '<meta name="robots" content="noindex">\n</head>');
 
 const documents = Object.fromEntries(localPdfs.filter(([,local]) => local));
 script = script.replace("/* local-documents */ {}", JSON.stringify(documents));
