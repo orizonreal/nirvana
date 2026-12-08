@@ -17,6 +17,16 @@ function writeSession(key, value) {
   catch { sessionFallback.set(key, value); }
 }
 
+const announcement = document.querySelector(".sp-announcement");
+if (announcement) {
+  announcement.hidden = readSession("nirvana_announcement_closed") === "1";
+  announcement.querySelector(".sp-announcement__close").addEventListener("click", () => {
+    announcement.hidden = true;
+    writeSession("nirvana_announcement_closed", "1");
+    document.querySelector(".sp-header__brand").focus({ preventScroll: true });
+  });
+}
+
 const query = new URLSearchParams(location.search);
 attributionKeys.forEach((key) => {
   if (query.has(key)) writeSession(key, query.get(key));

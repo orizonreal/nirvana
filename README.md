@@ -15,7 +15,7 @@ Single-page HTML, CSS and vanilla JavaScript landing page. The Vercel build prod
 
 | Item | Resolution or pending confirmation |
 |---|---|
-| Pricing | Newer developer page shows ₹1.07 Cr and ₹1.16 Cr. Earlier snapshots show ₹1.04 Cr and ₹1.10 Cr. The landing page advertises the requested ₹1.04 Cr campaign starting price, subject to confirmation. Unit prices are on request because the current listing shows a different price range. |
+| Pricing | The newer developer page lists starting prices of ₹1.07 Cr and ₹1.16 Cr. The landing page advertises starting prices from ₹1.07 Cr*, subject to confirmation. Unit prices are available on request. |
 | Registration | The microsite displays Optima phase registrations. Use the four Nirvana IDs matched to the state regulator and developer brochure. |
 | Phase status | Registry completion dates and the developer’s 2028 possession year are different kinds of dates. Unit-specific handover and availability remain to be confirmed. The regulator’s Phase IV construction status may lag the developer’s progress photos. |
 | Number of bungalows | Developer overview says approximately 300. A construction label contains bungalow numbers 301–303, which does not establish the count. No evidence for an exact count of 301. |

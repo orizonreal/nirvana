@@ -6907,7 +6907,7 @@ html { overflow-x: hidden; }
 body { overflow: visible !important; padding-bottom: 0; }
 @supports (overflow: clip) { html, body { overflow-x: clip !important; } }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-section, section[id] { scroll-margin-top: calc(var(--sp-header-h-min) + 12px); }
+section, section[id] { scroll-margin-top: calc(var(--sp-header-h-min) + var(--sp-announcement-h, 0px) + 12px); }
 button { cursor: pointer; }
 .sp-icon { display: inline-block; flex: none; width: 1em; height: 1em; vertical-align: middle; }
 main p, footer p { margin-top: 0; }
@@ -6940,8 +6940,25 @@ button.button { font-family: inherit; cursor: pointer; }
 .sp-eyebrow { margin: 0 0 10px; color: var(--sp-maroon); font: 700 .74rem/1.4 var(--sp-font-head); letter-spacing: .22em; text-transform: uppercase; }
 
 /* ---------- Header ---------- */
+.sp-announcement {
+  position: sticky; top: 0; z-index: 1031;
+  display: flex; align-items: center; justify-content: center; gap: .45em;
+  height: 36px; padding-inline: 34px; white-space: nowrap;
+  background: var(--sp-maroon); color: #fff;
+  font: 600 .875rem/1.2 var(--sp-font-head);
+}
+.sp-announcement button { padding: 0; border: 0; background: transparent; color: inherit; }
+.sp-announcement__book { text-decoration: underline; text-underline-offset: 3px; }
+.sp-announcement .sp-announcement__close {
+  position: absolute; inset: 0 4px 0 auto; width: 32px; font-size: 1.25rem;
+}
+body:has(.sp-announcement:not([hidden])) { --sp-announcement-h: 36px; }
+@media (width < 600px) {
+  .sp-announcement { font-size: .75rem; }
+  .sp-announcement__long { display: none; }
+}
 .sp-header {
-  position: sticky; top: 0; z-index: 1030; width: 100%;
+  position: sticky; top: var(--sp-announcement-h, 0px); z-index: 1030; width: 100%;
   background: #fff; border-bottom: 1px solid rgba(135, 1, 35, .08);
   transition: background-color .3s ease, box-shadow .3s ease;
 }
@@ -7005,7 +7022,7 @@ button.button { font-family: inherit; cursor: pointer; }
   .sp-header.is-menu-open .sp-nav-toggle span::after { transform: translateY(-7px) rotate(-45deg); }
   .sp-nav {
     position: absolute; top: 100%; left: 0; right: 0; display: block;
-    max-height: calc(100vh - var(--sp-header-h)); max-height: calc(100svh - var(--sp-header-h)); overflow-y: auto;
+    max-height: calc(100svh - var(--sp-header-h) - var(--sp-announcement-h, 0px)); overflow-y: auto;
     padding: 8px 20px 22px; background: #fff; border-top: 1px solid var(--sp-line); box-shadow: 0 22px 40px rgba(42, 8, 20, .14);
     visibility: hidden; opacity: 0; transform: translateY(-8px); transition: opacity .25s ease, transform .25s ease, visibility 0s linear .25s;
   }
@@ -7495,10 +7512,33 @@ dialog.sp-native-dialog {
 .sp-form .form-terms { margin: 0; font-size: .75rem; line-height: 1.4; }
 .sp-form .form-terms a { text-decoration: underline; }
 .sp-field-error:empty { display: none; }
-.sp-welcome-strip { margin: 0 0 12px; padding: 6px 12px; background: #870123; color: #fff; font-weight: 700; text-transform: uppercase; }
+.sp-hero__visit-badge {
+  width: fit-content; margin: 0 0 12px; padding: 5px 10px;
+  border: 1px solid #eacb91; border-radius: 4px; color: #ffe6ad;
+  font: 600 .75rem/1.4 var(--sp-font-head);
+}
+body:has(dialog[open], .nirvana-lightbox.is-open) :is(.sp-mobile-bar, .sp-wa-float) { display: none; }
+dialog#welcome-modal { width: min(460px, 92vw); max-width: none; max-height: 90vh; overflow-y: auto; }
+#welcome-modal .sp-modal__content { --welcome-top: 22px; padding-top: var(--welcome-top); }
+#welcome-modal .sp-modal__close {
+  top: var(--welcome-top); right: 32px; width: 32px; height: 32px;
+  background: #fff; color: var(--sp-maroon);
+}
+.sp-welcome-strip {
+  display: grid; place-items: center; min-height: 32px; margin: 0 0 10px; padding: 5px 36px;
+  background: var(--sp-maroon); color: #fff; font: 700 .75rem/1.2 var(--sp-font-head);
+}
 .sp-plan-room-table { margin: 0 auto 20px; max-width: 720px; }
 .nirvana-amenity-card p { margin: 0; padding: 0 14px 14px; }
 .sp-header__phone-text > span { display: block; }
-@media (max-width: 575px) {
-  dialog#welcome-modal { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 16px 16px 0 0; }
+@media (width < 600px) {
+  dialog#welcome-modal { width: 100%; margin: auto 0 0; border-radius: 16px 16px 0 0; }
+  #welcome-modal .sp-modal__content {
+    padding: 22px 18px calc(18px + env(safe-area-inset-bottom));
+    border-radius: 16px 16px 0 0;
+  }
+  #welcome-modal .sp-modal__head img { max-height: 34px; width: auto; }
+  #welcome-modal .sp-modal__title { padding-inline: 0; font-size: 20px; }
+  #welcome-modal .sp-modal__close { right: 18px; }
+  #welcome-modal .sp-form__grid { grid-template-columns: 1fr; }
 }
