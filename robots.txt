@@ -16,7 +16,13 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: __SITE_URL__/sitemap.xml
+Sitemap: https://nirvana-realty.in/sitemap.xml

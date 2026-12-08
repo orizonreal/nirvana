@@ -337,24 +337,37 @@ document.querySelectorAll("[data-whatsapp-form]").forEach((form, index) => {
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeLightbox(); });
 
   document.querySelectorAll('.gallery-masonry').forEach((masonry) => {
+    const items = [...masonry.querySelectorAll('.gallery-masonry-item')];
+    let scheduled = false;
     const layoutMasonry = () => {
-      const rowHeight = parseFloat(getComputedStyle(masonry).gridAutoRows) || 8;
-      const gap = parseFloat(getComputedStyle(masonry).rowGap) || 18;
-      masonry.querySelectorAll('.gallery-masonry-item').forEach((item) => {
+      scheduled = false;
+      if (masonry.getBoundingClientRect().width === 0) return;
+      const style = getComputedStyle(masonry);
+      const rowHeight = parseFloat(style.gridAutoRows) || 8;
+      const gap = parseFloat(style.rowGap) || 18;
+      const spans = items.map((item) => {
         const image = item.querySelector('img');
         const caption = item.querySelector('span');
         const ratio = image && image.naturalWidth ? image.naturalHeight / image.naturalWidth
           : (image ? Number(image.getAttribute('height')) / Number(image.getAttribute('width')) : 0.5);
         const imageHeight = item.clientWidth * (ratio || 0.5);
         const captionHeight = caption ? caption.getBoundingClientRect().height : 0;
-        item.style.gridRowEnd = `span ${Math.ceil((imageHeight + captionHeight + gap) / (rowHeight + gap))}`;
+        return `span ${Math.ceil((imageHeight + captionHeight + gap) / (rowHeight + gap))}`;
+      });
+      items.forEach((item, index) => {
+        if (item.style.gridRowEnd !== spans[index]) item.style.gridRowEnd = spans[index];
       });
     };
-    masonry.querySelectorAll('img').forEach((image) => image.addEventListener('load', layoutMasonry));
-    if ('ResizeObserver' in window) new ResizeObserver(layoutMasonry).observe(masonry);
-    else window.addEventListener('resize', layoutMasonry, { passive: true });
-    layoutMasonry();
-    masonry.querySelectorAll('.gallery-masonry-item').forEach((item) => {
+    const scheduleLayout = () => {
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(layoutMasonry);
+    };
+    if ('ResizeObserver' in window) new ResizeObserver(scheduleLayout).observe(masonry);
+    else window.addEventListener('resize', scheduleLayout, { passive: true });
+    scheduleLayout();
+    items.forEach((item) => {
+      item.querySelector('img')?.addEventListener('load', scheduleLayout);
       item.addEventListener('click', () => {
         const image = item.querySelector('img');
         if (image) openLightbox(item.dataset.full || image.currentSrc || image.src, image.alt, item.dataset.lightboxCaption, item);

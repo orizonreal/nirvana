@@ -3,9 +3,6 @@ import path from "node:path";
 
 const { images, pdfs } = JSON.parse(await readFile("content/assets.json", "utf8"));
 const pull = process.argv.includes("--download");
-const publish = process.env.VERCEL_ENV === "production";
-const host = process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL && "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL);
-const site = new URL(host || "https://nirvana-phi-nine.vercel.app").origin;
 const output = "public";
 const icons = [
   "/favicon.ico",
@@ -42,8 +39,15 @@ const localPdfs = await Promise.all(Object.entries(pdfs).map(async ([key,url]) =
 let [html, script, style] = await Promise.all(["index.html", "script.js", "styles.css"].map((file) => readFile(file, "utf8")));
 const phone = script.match(/\bphone: "(\d+)"/)?.[1];
 if (!phone) throw new Error("CONFIG.phone is required.");
-html = html.replaceAll("__SITE_URL__",site).replaceAll("__OG_IMAGE__",site + images["hero-desktop"]).replaceAll("__PHONE_TEL__","+" + phone).replaceAll("__PHONE__",phone);
-if (!publish && process.env.VERCEL) html = html.replace("</head>", '<meta name="robots" content="noindex">\n</head>');
+html = html.replaceAll("__PHONE_TEL__","+" + phone).replaceAll("__PHONE__",phone);
+for (const [label, value, max] of [
+  ["Title", html.match(/<title>([^<]+)<\/title>/i)?.[1], 60],
+  ["Meta description", html.match(/<meta name="description" content="([^"]+)"/i)?.[1], 150],
+]) {
+  const length = [...(value || "")].length;
+  if (length === 0 || length > max) throw new Error(`${label} must have 1–${max} characters.`);
+  console.log(`${label}: ${length}/${max} characters`);
+}
 
 const documents = Object.fromEntries(localPdfs.filter(([,local]) => local));
 script = script.replace("/* local-documents */ {}", JSON.stringify(documents));
@@ -66,8 +70,7 @@ await Promise.all([
   writeFile(path.join(output,"styles.css"),style),
   copyFile("404.html",path.join(output,"404.html")),
   copyFile("site.webmanifest",path.join(output,"site.webmanifest")),
-  ...["llms.txt", "robots.txt", "sitemap.xml"].map(async (file) => {
-    const template = await readFile(file,"utf8");
-    await writeFile(path.join(output,file),template.replaceAll("__SITE_URL__",site));
-  }),
+  ...["llms.txt", "llms-full.txt", "robots.txt", "sitemap.xml"].map((file) =>
+    copyFile(file,path.join(output,file))
+  ),
 ]);

@@ -1,24 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>__SITE_URL__/</loc>
+    <loc>https://nirvana-realty.in/</loc>
+    <lastmod>2026-12-08</lastmod>
     <image:image>
-      <image:loc>__SITE_URL__/assets/images/hero-desktop.webp</image:loc>
+      <image:loc>https://nirvana-realty.in/assets/images/hero-desktop.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>__SITE_URL__/assets/images/elevation1.webp</image:loc>
+      <image:loc>https://nirvana-realty.in/assets/images/elevation1.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>__SITE_URL__/assets/images/club1.webp</image:loc>
+      <image:loc>https://nirvana-realty.in/assets/images/club1.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>__SITE_URL__/assets/images/club2.webp</image:loc>
+      <image:loc>https://nirvana-realty.in/assets/images/club2.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>__SITE_URL__/assets/images/club3.webp</image:loc>
+      <image:loc>https://nirvana-realty.in/assets/images/club3.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>__SITE_URL__/assets/images/location-map.webp</image:loc>
+      <image:loc>https://nirvana-realty.in/assets/images/location-map.webp</image:loc>
     </image:image>
   </url>
 </urlset>
