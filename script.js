@@ -374,15 +374,15 @@ document.querySelectorAll("[data-whatsapp-form]").forEach((form, index) => {
   });
 
 
-  const playButton = document.querySelector('.reel-toggle');
+  const video = document.querySelector('.nirvana-video');
+  const playButton = video.querySelector('.reel-toggle');
   playButton.addEventListener('click', () => {
-    const frame = playButton.closest('.reel-frame');
     const player = document.createElement('iframe');
-    player.src = 'https://www.youtube-nocookie.com/embed/Hd9faQSJW-o?autoplay=1';
-    player.title = 'See life at Nirvana';
-    player.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+    player.src = 'https://www.youtube-nocookie.com/embed/Hd9faQSJW-o?autoplay=1&rel=0&modestbranding=1';
+    player.title = 'Srijan Nirvana walkthrough';
+    player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     player.allowFullscreen = true;
-    frame.replaceChildren(player);
+    video.replaceChildren(player);
     player.focus();
   });
 })();
