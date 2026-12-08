@@ -25,7 +25,9 @@ attributionKeys.forEach((key) => {
 const whatsapp = (message) => "https://wa.me/" + CONFIG.phone + "?text=" + encodeURIComponent(message);
 document.querySelectorAll("[data-call]").forEach((link) => {
   link.href = "tel:+" + CONFIG.phone;
-  if (link.hasAttribute("data-phone-display")) link.textContent = CONFIG.phoneDisplay;
+});
+document.querySelectorAll("[data-phone-display]").forEach((label) => {
+  label.textContent = CONFIG.phoneDisplay;
 });
 document.querySelectorAll("[data-whatsapp]").forEach((link) => {
   link.href = whatsapp("Hi, I'm interested in Srijan Nirvana");
@@ -191,81 +193,196 @@ document.querySelectorAll("[data-whatsapp-form]").forEach((form, index) => {
   });
 });
 
-
-const menu = document.querySelector(".menu-toggle");
-const navigation = document.querySelector("#main-nav");
-function toggleMenu(open) {
-  menu.setAttribute("aria-expanded", String(open));
-  navigation.toggleAttribute("data-open", open);
-}
-menu.addEventListener("click", () => toggleMenu(!navigation.hasAttribute("data-open")));
-navigation.addEventListener("click", (event) => {
-  if (event.target.closest("a")) toggleMenu(false);
-});
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && navigation.hasAttribute("data-open")) {
-    toggleMenu(false);
-    menu.focus();
+(() => {
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* ---------- Header: shrink after 50px, mobile menu ---------- */
+  const header = document.querySelector('.sp-header');
+  const menuToggle = document.querySelector('.sp-nav-toggle');
+  if (header) {
+    // Hysteresis (on above 50px, off below 10px) so the height change can't make the state flicker.
+    // classList.add/remove are no-ops when unchanged, so running on every scroll event is cheap.
+    const update = () => {
+      const y = window.scrollY;
+      if (y > 50) header.classList.add('is-scrolled');
+      else if (y < 10) header.classList.remove('is-scrolled');
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    update();
   }
-});
-
-document.querySelectorAll("[data-tabs]").forEach((group) => {
-  const tabs = [...group.querySelectorAll('[role="tab"]')];
-  function activate(index) {
-    tabs.forEach((tab, i) => {
-      const selected = i === index;
-      tab.tabIndex = selected ? 0 : -1;
-      tab.setAttribute("aria-selected", String(selected));
-      document.getElementById(tab.getAttribute("aria-controls")).hidden = !selected;
-    });
-  }
-  tabs.forEach((tab, i) => {
-    tab.addEventListener("click", () => activate(i));
-    tab.addEventListener("keydown", (event) => {
-      const keys = { ArrowLeft: (i - 1 + tabs.length) % tabs.length, ArrowRight: (i + 1) % tabs.length, Home: 0, End: tabs.length - 1 };
-      if (!Object.hasOwn(keys, event.key)) return;
-      event.preventDefault();
-      activate(keys[event.key]);
-      tabs[keys[event.key]].focus();
-    });
-  });
-});
-
-document.querySelectorAll(".gallery-track").forEach((track) => {
-  const buttons = [...track.parentElement.querySelectorAll("[data-scroll]")];
-  function update() {
-    buttons[0].disabled = track.scrollLeft <= 1;
-    buttons[1].disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
-  }
-  buttons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const card = track.querySelector("figure:not([hidden])");
-      if (!card) return;
-      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-      track.scrollBy({ left: (card.offsetWidth + gap) * Number(button.dataset.scroll), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-    });
-  });
-  track.addEventListener("scroll", update, { passive: true });
-  new ResizeObserver(update).observe(track);
-  update();
-});
-
-const video = document.querySelector("[data-video]");
-video.addEventListener("click", () => {
-  const frame = document.createElement("iframe");
-  frame.title = "Srijan Nirvana project film";
-  frame.src = "https://www.youtube-nocookie.com/embed/" + "Hd9faQSJW-o" + "?autoplay=1";
-  frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-  frame.allowFullscreen = true;
-  video.replaceWith(frame);
-});
-
-document.querySelectorAll("img[data-asset]").forEach((image) => {
-  const hideBroken = () => {
-    image.style.visibility = "hidden";
-    const galleryItem = image.closest("[data-gallery-item]");
-    if (galleryItem) galleryItem.hidden = true;
+  const setMenu = (open) => {
+    if (!header || !menuToggle) return;
+    header.classList.toggle('is-menu-open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   };
-  image.addEventListener("error", hideBroken, { once: true });
-  if (image.complete && image.naturalWidth === 0) hideBroken();
-});
+  menuToggle?.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') !== 'true'));
+  document.querySelectorAll('.sp-nav a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setMenu(false); });
+  window.addEventListener('resize', () => { if (window.innerWidth >= 1200) setMenu(false); }, { passive: true });
+
+  /* ---------- Hero crossfade ---------- */
+  const heroSlides = [...document.querySelectorAll('.sp-hero__slide')];
+  if (heroSlides.length > 1) {
+    // Later slides carry their image details as data-img-* attributes; the <picture>/<img> is
+    // created here so the HTML never contains an <img> without a src, and phones get the
+    // portrait crop (data-img-mobile-srcset) instead of the landscape render.
+    const hydrate = () => heroSlides.forEach((slide) => {
+      const d = slide.dataset;
+      if (!d.imgSrc || slide.querySelector('img')) return;
+      const picture = document.createElement('picture');
+      if (d.imgMobileSrcset) {
+        const source = document.createElement('source');
+        source.media = '(max-width: 767px)';
+        source.srcset = d.imgMobileSrcset;
+        source.sizes = '100vw';
+        source.width = 750; // portrait crops are 750x1200 / 1080x1700
+        source.height = 1200;
+        picture.appendChild(source);
+      }
+      const img = document.createElement('img');
+      if (d.imgSrcset) img.srcset = d.imgSrcset;
+      if (d.imgSizes) img.sizes = d.imgSizes;
+      img.alt = d.imgAlt || '';
+      img.width = Number(d.imgWidth) || 1440;
+      img.height = Number(d.imgHeight) || 720;
+      img.decoding = 'async';
+      img.src = d.imgSrc;
+      picture.appendChild(img);
+      slide.appendChild(picture);
+    });
+    let index = 0;
+    let timer = null;
+    const next = () => {
+      const target = heroSlides[(index + 1) % heroSlides.length];
+      const img = target.querySelector('img');
+      if (!img || !img.complete) return; // wait until the next render has loaded
+      heroSlides[index].classList.remove('is-active');
+      index = (index + 1) % heroSlides.length;
+      heroSlides[index].classList.add('is-active');
+    };
+    let begun = false;
+    const start = () => { if (begun && !timer && !reduceMotion) timer = window.setInterval(next, 6500); };
+    const stop = () => { window.clearInterval(timer); timer = null; };
+    // The other slides are not needed for the first paint: fetch them on the visitor's first
+    // interaction (or 8 s after load), keeping the initial page load lean.
+    const begin = (event) => {
+      // A scroll event fired by scroll restoration on (re)load isn't an interaction.
+      if (begun || (event && event.type === 'scroll' && window.scrollY < 40)) return;
+      begun = true;
+      ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'].forEach((type) => window.removeEventListener(type, begin));
+      hydrate();
+      start();
+    };
+    ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'].forEach((type) => window.addEventListener(type, begin, { passive: true }));
+    const fallback = () => window.setTimeout(() => begin(), 8000);
+    if (document.readyState === 'complete') fallback(); else window.addEventListener('load', fallback, { once: true });
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+  }
+
+  /* ---------- Connectivity accordion: one panel open at a time ---------- */
+  document.querySelectorAll('.sp-accordion').forEach((accordion) => {
+    const items = [...accordion.querySelectorAll('details')];
+    items.forEach((item) => item.addEventListener('toggle', () => {
+      if (item.open) items.forEach((other) => { if (other !== item) other.open = false; });
+    }));
+  });
+
+  /* ---------- Gallery masonry + shared lightbox ---------- */
+  const lightbox = document.getElementById('nirvana-lightbox');
+  const lightboxFigure = lightbox?.querySelector('figure');
+  const lightboxCaption = lightbox?.querySelector('figcaption');
+  let lightboxReturn = null;
+  const closeLightbox = () => {
+    if (!lightbox || !lightbox.classList.contains('is-open')) return;
+    lightbox.classList.remove('is-open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('lightbox-open');
+    lightboxFigure?.querySelector('img')?.remove(); // never leave an <img> without a src in the DOM
+    lightboxReturn?.focus();
+  };
+  const openLightbox = (src, alt, caption, trigger) => {
+    if (!lightbox || !lightboxFigure) return;
+    lightboxFigure.querySelector('img')?.remove();
+    const lightboxImage = document.createElement('img');
+    lightboxImage.decoding = 'async';
+    lightboxImage.src = src;
+    lightboxImage.alt = alt || '';
+    lightboxFigure.insertBefore(lightboxImage, lightboxCaption);
+    if (lightboxCaption) lightboxCaption.textContent = caption || alt || '';
+    lightbox.classList.add('is-open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('lightbox-open');
+    lightboxReturn = trigger;
+    lightbox.querySelector('.nirvana-lightbox-close')?.focus();
+  };
+  document.querySelectorAll('[data-lightbox-src]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const image = trigger.querySelector('img');
+      openLightbox(trigger.dataset.lightboxSrc, image?.alt, trigger.dataset.lightboxCaption, trigger);
+    });
+  });
+  lightbox?.querySelector('.nirvana-lightbox-close')?.addEventListener('click', closeLightbox);
+  lightbox?.addEventListener('click', (event) => { if (event.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeLightbox(); });
+
+  document.querySelectorAll('.gallery-masonry').forEach((masonry) => {
+    const layoutMasonry = () => {
+      const rowHeight = parseFloat(getComputedStyle(masonry).gridAutoRows) || 8;
+      const gap = parseFloat(getComputedStyle(masonry).rowGap) || 18;
+      masonry.querySelectorAll('.gallery-masonry-item').forEach((item) => {
+        const image = item.querySelector('img');
+        const caption = item.querySelector('span');
+        const ratio = image && image.naturalWidth ? image.naturalHeight / image.naturalWidth
+          : (image ? Number(image.getAttribute('height')) / Number(image.getAttribute('width')) : 0.5);
+        const imageHeight = item.clientWidth * (ratio || 0.5);
+        const captionHeight = caption ? caption.getBoundingClientRect().height : 0;
+        item.style.gridRowEnd = `span ${Math.ceil((imageHeight + captionHeight + gap) / (rowHeight + gap))}`;
+      });
+    };
+    masonry.querySelectorAll('img').forEach((image) => image.addEventListener('load', layoutMasonry));
+    if ('ResizeObserver' in window) new ResizeObserver(layoutMasonry).observe(masonry);
+    else window.addEventListener('resize', layoutMasonry, { passive: true });
+    layoutMasonry();
+    masonry.querySelectorAll('.gallery-masonry-item').forEach((item) => {
+      item.addEventListener('click', () => {
+        const image = item.querySelector('img');
+        if (image) openLightbox(item.dataset.full || image.currentSrc || image.src, image.alt, item.dataset.lightboxCaption, item);
+      });
+    });
+  });
+
+  /* ---------- Floor plan tabs ---------- */
+  document.querySelectorAll('[data-floor-tab]').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const group = tab.closest('[role="tablist"]');
+      const panelId = tab.dataset.floorTab;
+      if (!group || !panelId) return;
+      group.querySelectorAll('[data-floor-tab]').forEach((sibling) => {
+        sibling.classList.toggle('is-active', sibling === tab);
+        sibling.setAttribute('aria-selected', String(sibling === tab));
+        sibling.tabIndex = sibling === tab ? 0 : -1;
+      });
+      group.parentElement.querySelectorAll('[role="tabpanel"]').forEach((panel) => { panel.hidden = panel.id !== panelId; });
+    });
+    tab.addEventListener('keydown', (event) => {
+      if (!['ArrowRight', 'ArrowLeft'].includes(event.key)) return;
+      const tabs = [...tab.closest('[role="tablist"]').querySelectorAll('[data-floor-tab]')];
+      const nextTab = tabs[(tabs.indexOf(tab) + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      nextTab.focus();
+      nextTab.click();
+    });
+  });
+
+
+  const playButton = document.querySelector('.reel-toggle');
+  playButton.addEventListener('click', () => {
+    const frame = playButton.closest('.reel-frame');
+    const player = document.createElement('iframe');
+    player.src = 'https://www.youtube-nocookie.com/embed/Hd9faQSJW-o?autoplay=1';
+    player.title = 'See life at Nirvana';
+    player.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+    player.allowFullscreen = true;
+    frame.replaceChildren(player);
+    player.focus();
+  });
+})();

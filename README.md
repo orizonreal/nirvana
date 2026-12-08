@@ -8,7 +8,7 @@ Single-page HTML, CSS and vanilla JavaScript landing page. The Vercel build prod
 - Run `npm run build` to publish the bundled images, icons and PDFs to `public/`. The build tries to download only missing official PDFs.
 - Run `npm run preview` and open `http://localhost:4173`. The preview serves all page images and icons locally.
 - Vercel uses the build and output settings in `vercel.json`. It publishes the repository’s bundled images and icons. Set `SITE_URL` to the final origin when attaching a custom domain. For deployments to a project’s default Vercel domain, the build uses Vercel’s production origin automatically.
-- `CONFIG.phone` in `script.js` controls phone links and all WhatsApp requests. Enquiry forms open a prefilled WhatsApp conversation. Document enquiries reveal the requested official PDF after validation. Cost sheets are requested from sales.
+- `CONFIG` in `script.js` controls the sales phone number, display label and Apps Script endpoint. Forms validate locally, attempt the Sheet POST for up to four seconds, record `lead_submit` and open a prefilled WhatsApp message. That message includes a link when the requested document is bundled. Cost sheets and unavailable documents are requested from sales. Check the Sheet itself to verify row creation because a no-cors POST does not expose the response to the page.
 - [Source register](content/facts.md) records facts, room dimensions, phase registrations, material specifications and both published payment schedules. [Asset manifest](content/assets.json) lists the media and document URLs.
 
 ## Source conflicts and items to verify
@@ -29,12 +29,11 @@ Single-page HTML, CSS and vanilla JavaScript landing page. The Vercel build prod
 | Partner and contact | Confirm operator name, channel-partner registration and click-to-call routing. WhatsApp uses the destination published on the developer’s Nirvana page. |
 | Developer stats | Corporate counter values were unavailable in readable HTML. The project site’s published developer statistics are used. |
 | Media | The hero uses the 2,435 × 1,035 exterior render embedded on page 36 of the official brochure. The source JPEG is in `assets/images/originals`. The desktop WebP is 2,400 × 1,020 and the mobile WebP is an 828 × 1,035 bungalow-centred crop at native resolution. TODO · Request a taller original render from the client for a native 1,080 × 1,350 crop. The brochure, specification, master plan and floor plan are bundled in `assets/pdf`. Amenities, exterior renders, floor plans and the map use local WebPs sourced from Srijan Realty’s documents. The construction gallery packages the four November 2026 photographs from the official construction update. The film preview uses the brochure render. The favicon source is the 50 × 50 PNG from the official Nirvana site. |
-| Design references | Applied the supplied Disha colours, fonts and styling details. The exact Spacia .in URL was inaccessible during research, so the page follows the explicit 18-section order in the brief. |
+| Design references | The supplied SPACIA reference is the implementation template. Nirvana uses its section order, component markup, maroon palette, spacing, and self-hosted Montserrat and Nunito Sans fonts. The template’s project-specific class prefix is renamed consistently. The forms retain Nirvana’s lead flow, and the project reel uses a local preview with a click-to-play YouTube embed. |
 | Secondary sources | No secondary listing figures were used. |
 
 ## QA
 
-- Validate JavaScript with `node --check build.mjs` and `node --check script.js`.
-- The hero was tested in Chrome at viewport widths of 1,440, 1,024, 768 and 375 px. Checks covered responsive image selection, card fit, horizontal overflow, the site-visit link and the WhatsApp handoff without sending a message. A deployed Lighthouse run remains pending.
-- The compact layout was checked in Chrome at widths of 1,440, 768 and 375 px. The desktop page measured 7,916 px, with a 582 px amenities section. Local image decoding, background colours, grid breakpoints, horizontal overflow and the browser tab favicon were also checked.
-
+- Run `node --check build.mjs`, `node --check script.js` and `node build.mjs` before deploying.
+- The local build was compared with the template in Edge at 1,440 and 375 px. The checks covered horizontal overflow, the desktop hero form, mobile sticky bar, popup, terms, floor and gallery tabs, lightbox, film embed and enquiry triggers.
+- Intercepted browser requests verified all five forms send lead details to the configured endpoint and redirect to the sales number with the correct WhatsApp message. A live test POST timed out, so row creation in the destination Sheet remains unverified.
