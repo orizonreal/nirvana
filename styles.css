@@ -7518,27 +7518,53 @@ dialog.sp-native-dialog {
   font: 600 .75rem/1.4 var(--sp-font-head);
 }
 body:has(dialog[open], .nirvana-lightbox.is-open) :is(.sp-mobile-bar, .sp-wa-float) { display: none; }
-dialog#welcome-modal { width: min(460px, 92vw); max-width: none; max-height: 90vh; overflow-y: auto; }
-#welcome-modal .sp-modal__content { --welcome-top: 22px; padding-top: var(--welcome-top); }
-#welcome-modal .sp-modal__close {
-  top: var(--welcome-top); right: 32px; width: 32px; height: 32px;
+.sp-lead-dialog.sp-native-dialog {
+  width: min(440px, 92vw); max-width: none; max-height: 92vh;
+  border-radius: 14px; overflow-y: auto;
+}
+.sp-lead-dialog .sp-modal__content { padding: 0; border-radius: inherit; }
+.sp-lead-dialog .sp-modal__close {
+  top: 6px; right: 8px; width: 32px; height: 32px;
   background: #fff; color: var(--sp-maroon);
 }
-.sp-welcome-strip {
-  display: grid; place-items: center; min-height: 32px; margin: 0 0 10px; padding: 5px 36px;
-  background: var(--sp-maroon); color: #fff; font: 700 .75rem/1.2 var(--sp-font-head);
+.sp-lead-dialog .sp-welcome-strip {
+  display: grid; place-items: center; min-height: 44px; margin: 0; padding: 10px 48px;
+  border-radius: 14px 14px 0 0; background: var(--sp-maroon); color: #fff;
+  font: 700 12px/1.2 var(--sp-font-head); letter-spacing: .08em; text-align: center;
 }
+.sp-lead-dialog__body { padding: 24px 28px 22px; }
+.sp-lead-dialog .sp-modal__head { margin: 0; }
+.sp-lead-dialog .sp-modal__head img { width: auto; max-height: 36px; margin: 4px auto 10px; }
+.sp-lead-dialog .sp-modal__title {
+  margin: 0 0 4px; padding-inline: 0; color: var(--sp-ink);
+  font: 500 24px/1.25 var(--sp-font-head);
+}
+.sp-lead-dialog .sp-modal__intro {
+  max-width: none; margin: 0 0 20px; color: var(--sp-text);
+  font: 400 14px/1.5 var(--sp-font-body);
+}
+.sp-lead-dialog .sp-form__grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.sp-lead-dialog .sp-field label {
+  font: 600 11.5px/1.3 var(--sp-font-head); letter-spacing: .06em;
+}
+.sp-lead-dialog .sp-input { height: 46px; border-color: var(--sp-line); font-size: 15px; }
+.sp-lead-dialog .sp-input:focus { border-color: var(--sp-maroon); }
+.sp-lead-dialog .sp-input[aria-invalid="true"] { border-color: #c0263f; }
+.sp-lead-dialog .sp-field-error { font-size: 12px; }
+.sp-lead-dialog .sp-btn--block {
+  height: 50px; margin-top: 20px; border-radius: 8px;
+  font: 600 14px/1.2 var(--sp-font-head); text-transform: uppercase;
+}
+.sp-lead-dialog .form-terms {
+  margin: 12px 0 0; color: var(--sp-muted); font: 400 12px/1.5 var(--sp-font-body);
+  text-align: center;
+}
+.sp-lead-dialog .form-terms a { color: var(--sp-maroon); }
 .sp-plan-room-table { margin: 0 auto 20px; max-width: 720px; }
 .nirvana-amenity-card p { margin: 0; padding: 0 14px 14px; }
 .sp-header__phone-text > span { display: block; }
 @media (width < 600px) {
-  dialog#welcome-modal { width: 100%; margin: auto 0 0; border-radius: 16px 16px 0 0; }
-  #welcome-modal .sp-modal__content {
-    padding: 22px 18px calc(18px + env(safe-area-inset-bottom));
-    border-radius: 16px 16px 0 0;
-  }
-  #welcome-modal .sp-modal__head img { max-height: 34px; width: auto; }
-  #welcome-modal .sp-modal__title { padding-inline: 0; font-size: 20px; }
-  #welcome-modal .sp-modal__close { right: 18px; }
-  #welcome-modal .sp-form__grid { grid-template-columns: 1fr; }
+  .sp-lead-dialog.sp-native-dialog { width: 100%; margin: auto 0 0; border-radius: 16px 16px 0 0; }
+  .sp-lead-dialog .sp-welcome-strip { border-radius: inherit; }
+  .sp-lead-dialog__body { padding: 20px 18px calc(18px + env(safe-area-inset-bottom)); }
 }

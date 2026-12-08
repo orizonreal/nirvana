@@ -105,7 +105,7 @@ document.querySelectorAll("[data-enquiry]").forEach((trigger) => {
     if (pendingForms.has(enquiryForm)) return;
     const title = trigger.dataset.enquiry;
     enquiryForm.reset();
-    ["name", "mobile"].forEach((field) => setError(enquiryForm, field));
+    ["name", "mobile", "email"].forEach((field) => setError(enquiryForm, field));
     enquiryTitle.textContent = title;
     enquiryForm.dataset.whatsappForm = title;
     enquiryForm.dataset.document = trigger.dataset.document || "";
@@ -195,6 +195,7 @@ document.querySelectorAll("[data-whatsapp-form]").forEach((form, index) => {
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event:"lead_submit", form:formName });
     const lines = ["Hi, I'm interested in Srijan Nirvana (" + formName + ").", "Name: " + name, "Mobile: " + mobile];
+    if (email) lines.push("Email: " + email);
     if (unit) lines.push("Unit: " + unit);
     if (when) lines.push("Visit: " + when);
     const documentPath = documents[form.dataset.document];

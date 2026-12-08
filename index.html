@@ -462,8 +462,10 @@
 <a class="sp-mobile-bar__wa" data-whatsapp="" href="https://wa.me/__PHONE__?text=Hi%2C%20I%27m%20interested%20in%20Srijan%20Nirvana" rel="nofollow noopener noreferrer" target="_blank"><svg aria-hidden="true" class="sp-icon"><use href="#i-whatsapp"></use></svg>WhatsApp</a>
 <button class="sp-mobile-bar__enquire" data-enquiry="Enquire Now" type="button"><svg aria-hidden="true" class="sp-icon"><use href="#i-mail"></use></svg>Enquire</button>
 </nav>
-<dialog aria-labelledby="enquiry-title" class="sp-modal sp-native-dialog" id="enquiry-modal"><div class="modal-content sp-modal__content">
+<dialog aria-labelledby="enquiry-title" class="sp-modal sp-native-dialog sp-lead-dialog" id="enquiry-modal"><div class="modal-content sp-modal__content">
 <button aria-label="Close" class="sp-modal__close close-dialog" type="button"><svg aria-hidden="true" class="sp-icon"><use href="#i-close"></use></svg></button>
+<p class="sp-welcome-strip">FREE PICK &amp; DROP ON SITE VISIT</p>
+<div class="sp-lead-dialog__body">
 <div class="sp-modal__head">
 <img alt="Srijan Nirvana" decoding="async" height="365" loading="lazy" src="/assets/images/logo.webp" width="1003"/>
 <p class="modal-title sp-modal__title" id="enquiry-title">Enquire Now</p>
@@ -474,24 +476,31 @@
 <div class="sp-form__grid">
 <div class="sp-field">
 <label for="enquiry-modal-modal-name">Name<span aria-hidden="true">*</span></label>
-<input autocomplete="name" class="sp-input" id="enquiry-modal-modal-name" maxlength="80" minlength="2" name="name" required="" type="text"/>
+<input autocomplete="name" class="sp-input" id="enquiry-modal-modal-name" maxlength="80" minlength="2" name="name" placeholder="Your name" required="" type="text"/>
 <span aria-live="polite" class="sp-field-error" data-error="name"></span>
 </div>
 <div class="sp-field">
 <label for="enquiry-modal-modal-phone">Mobile<span aria-hidden="true">*</span></label>
-<div class="sp-phone"><span aria-hidden="true" class="sp-phone__cc">+91</span><input autocomplete="tel-national" class="sp-input" id="enquiry-modal-modal-phone" inputmode="numeric" maxlength="18" name="mobile" placeholder="10-digit mobile number" required="" type="tel"/></div>
+<div class="sp-phone"><span aria-hidden="true" class="sp-phone__cc">+91</span><input autocomplete="tel-national" class="sp-input" id="enquiry-modal-modal-phone" inputmode="numeric" maxlength="18" name="mobile" placeholder="Mobile number" required="" type="tel"/></div>
 <span aria-live="polite" class="sp-field-error" data-error="mobile"></span>
+</div>
+<div class="sp-field">
+<label for="enquiry-email">Email</label>
+<input autocomplete="email" class="sp-input" id="enquiry-email" name="email" placeholder="Email address (optional)" type="email"/>
+<span aria-live="polite" class="sp-field-error" data-error="email"></span>
 </div>
 </div>
 <button class="sp-btn sp-btn--primary sp-btn--block" type="submit">Continue on WhatsApp</button><p class="form-terms">By submitting, you agree to our <a href="#terms">Terms &amp; Conditions</a> and authorise Srijan Nirvana's representatives to contact you by call, SMS or WhatsApp.</p>
 </form>
 </div>
-</div></dialog><dialog aria-labelledby="welcome-title" class="sp-modal sp-native-dialog" id="welcome-modal"><div class="modal-content sp-modal__content">
+</div></div></dialog><dialog aria-labelledby="welcome-title" class="sp-modal sp-native-dialog sp-lead-dialog" id="welcome-modal"><div class="modal-content sp-modal__content">
 <button aria-label="Close" class="sp-modal__close close-dialog" type="button"><svg aria-hidden="true" class="sp-icon"><use href="#i-close"></use></svg></button>
-<div class="sp-modal__head"><p class="sp-welcome-strip">FREE PICK &amp; DROP ON SITE VISIT</p>
+<p class="sp-welcome-strip">FREE PICK &amp; DROP ON SITE VISIT</p>
+<div class="sp-lead-dialog__body">
+<div class="sp-modal__head">
 <img alt="Srijan Nirvana" decoding="async" height="365" loading="lazy" src="/assets/images/logo.webp" width="1003"/>
 <p class="modal-title sp-modal__title" id="welcome-title">Get Price Details &amp; Offers</p>
-<p class="sp-modal__intro">Bungalows from ₹1.07 Cr*.</p>
+<p class="sp-modal__intro">Bungalows from ₹1.07 Cr*</p>
 </div>
 <div class="sp-form-wrap">
 <form class="sp-form" data-whatsapp-form="Welcome popup" id="welcome-modal-form" novalidate="">
@@ -506,11 +515,16 @@
 <div class="sp-phone"><span aria-hidden="true" class="sp-phone__cc">+91</span><input autocomplete="tel-national" class="sp-input" id="welcome-modal-modal-phone" inputmode="numeric" maxlength="18" name="mobile" placeholder="Mobile number" required="" type="tel"/></div>
 <span aria-live="polite" class="sp-field-error" data-error="mobile"></span>
 </div>
+<div class="sp-field">
+<label for="welcome-email">Email</label>
+<input autocomplete="email" class="sp-input" id="welcome-email" name="email" placeholder="Email address (optional)" type="email"/>
+<span aria-live="polite" class="sp-field-error" data-error="email"></span>
+</div>
 </div>
 <button class="sp-btn sp-btn--primary sp-btn--block" type="submit">Get Price on WhatsApp</button><p class="form-terms">By submitting, you agree to our <a href="#terms">Terms &amp; Conditions</a> and authorise Srijan Nirvana's representatives to contact you by call, SMS or WhatsApp.</p>
 </form>
 </div>
-</div></dialog>
+</div></div></dialog>
 <dialog aria-labelledby="terms-title" class="sp-modal sp-native-dialog" id="terms"><div class="modal-content sp-modal__content sp-modal__content--legal">
 <button aria-label="Close" class="sp-modal__close close-dialog" type="button"><svg aria-hidden="true" class="sp-icon"><use href="#i-close"></use></svg></button>
 <div class="sp-modal__legal"><p class="modal-title sp-modal__title" id="terms-title">Terms &amp; Privacy</p><p>We collect your name, mobile number and optional email to share project details, pricing and site-visit information. We do not sell your data.</p><p>To request removal of your details, message <a data-call="" data-phone-display="" href="tel:__PHONE_TEL__">the Nirvana sales team</a>.</p><p>Project information is indicative and subject to the applicable sale documents.</p></div>
